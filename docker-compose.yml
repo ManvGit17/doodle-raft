@@ -1,0 +1,51 @@
+# docker compose up            -> 3 nodes, draw at http://localhost:8081 (or 8082, 8083)
+# make compose-five            -> 5 nodes (its own project and volumes, since
+#                                 cluster membership is fixed at start)
+#
+# Every node runs the same image and serves the UI; there is no gateway.
+
+x-env: &env
+  DR_PEERS: ${DR_PEERS:-1=node1:7000,2=node2:7000,3=node3:7000}
+  DR_CONTROL: ${DR_CONTROL:-1=http://node1:8080,2=http://node2:8080,3=http://node3:8080}
+  DR_PUBLIC: ${DR_PUBLIC:-1=http://localhost:8081,2=http://localhost:8082,3=http://localhost:8083}
+
+x-node: &node
+  build: .
+  image: doodle-raft:local
+  restart: unless-stopped
+
+services:
+  node1:
+    <<: *node
+    environment: { <<: *env, DR_ID: "1" }
+    ports: ["8081:8080"]
+    volumes: ["node1:/data"]
+  node2:
+    <<: *node
+    environment: { <<: *env, DR_ID: "2" }
+    ports: ["8082:8080"]
+    volumes: ["node2:/data"]
+  node3:
+    <<: *node
+    environment: { <<: *env, DR_ID: "3" }
+    ports: ["8083:8080"]
+    volumes: ["node3:/data"]
+  node4:
+    <<: *node
+    profiles: ["five"]
+    environment: { <<: *env, DR_ID: "4" }
+    ports: ["8084:8080"]
+    volumes: ["node4:/data"]
+  node5:
+    <<: *node
+    profiles: ["five"]
+    environment: { <<: *env, DR_ID: "5" }
+    ports: ["8085:8080"]
+    volumes: ["node5:/data"]
+
+volumes:
+  node1:
+  node2:
+  node3:
+  node4:
+  node5:
