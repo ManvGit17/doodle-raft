@@ -1,0 +1,48 @@
+election: 40 leader kills, 3 nodes
+  kill  1: new leader in 479.4 ms
+  kill  2: new leader in 493.1 ms
+  kill  3: new leader in 903.1 ms
+  kill  4: new leader in 1349.7 ms
+  kill  5: new leader in 853.3 ms
+  kill  6: new leader in 502.2 ms
+  kill  7: new leader in 906.4 ms
+  kill  8: new leader in 700.9 ms
+  kill  9: new leader in 730.6 ms
+  kill 10: new leader in 654.1 ms
+  kill 11: new leader in 607.6 ms
+  kill 12: new leader in 802.3 ms
+  kill 13: new leader in 666.0 ms
+  kill 14: new leader in 851.0 ms
+  kill 15: new leader in 652.2 ms
+  kill 16: new leader in 849.7 ms
+  kill 17: new leader in 763.2 ms
+  kill 18: new leader in 835.4 ms
+  kill 19: new leader in 602.4 ms
+  kill 20: new leader in 1250.3 ms
+  kill 21: new leader in 798.3 ms
+  kill 22: new leader in 703.9 ms
+  kill 23: new leader in 903.6 ms
+  kill 24: new leader in 899.8 ms
+  kill 25: new leader in 707.1 ms
+  kill 26: new leader in 851.0 ms
+  kill 27: new leader in 620.1 ms
+  kill 28: new leader in 506.9 ms
+  kill 29: new leader in 852.7 ms
+  kill 30: new leader in 878.4 ms
+  kill 31: new leader in 558.5 ms
+  kill 32: new leader in 885.6 ms
+  kill 33: new leader in 851.2 ms
+  kill 34: new leader in 692.1 ms
+  kill 35: new leader in 796.1 ms
+  kill 36: new leader in 881.4 ms
+  kill 37: new leader in 753.8 ms
+  kill 38: new leader in 891.8 ms
+  kill 39: new leader in 702.1 ms
+  kill 40: new leader in 711.4 ms
+commit: 3 nodes, 32 clients, 5s
+  15084 ops, 3011 ops/s, p50 8.8 ms, p99 84.3 ms
+commit: 5 nodes, 32 clients, 5s
+  10205 ops, 2038 ops/s, p50 13.1 ms, p99 109.8 ms
+snapshot: follower misses 10000 entries
+  caught up in 247.9 ms via snapshot at 8017
+wrote bench\results\latest.md

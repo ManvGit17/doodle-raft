@@ -1,0 +1,51 @@
+{
+  "command": "go run ./tools/bench ",
+  "date": "2026-11-20",
+  "environment": {
+    "arch": "amd64",
+    "cpus": "22",
+    "go": "go1.27.4",
+    "os": "windows"
+  },
+  "election": {
+    "N": 40,
+    "P50": 763208200,
+    "P90": 903093100,
+    "P99": 1250348000,
+    "Max": 1349725900
+  },
+  "commit": {
+    "3-nodes": {
+      "nodes": 3,
+      "clients": 32,
+      "ops": 15084,
+      "opsPerSec": 3011.3249294662414,
+      "latency": {
+        "N": 15084,
+        "P50": 8795700,
+        "P90": 12631500,
+        "P99": 84302000,
+        "Max": 145276200
+      }
+    },
+    "5-nodes": {
+      "nodes": 5,
+      "clients": 32,
+      "ops": 10205,
+      "opsPerSec": 2038.3893939353993,
+      "latency": {
+        "N": 10205,
+        "P50": 13058400,
+        "P90": 19855600,
+        "P99": 109802900,
+        "Max": 165615800
+      }
+    }
+  },
+  "snapshot": {
+    "missedEntries": 10000,
+    "catchUp": 247868200,
+    "followerSnapshotIndex": 8017,
+    "leaderLogEntriesAfterCompaction": 1984
+  }
+}
