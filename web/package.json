@@ -1,0 +1,15 @@
+{
+  "name": "doodle-raft-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Browser UI for doodle-raft",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}
