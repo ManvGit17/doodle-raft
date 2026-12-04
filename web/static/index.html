@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>doodle-raft</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>doodle-raft</div>
+    <div id="conn" class="conn" role="status" aria-live="polite">connecting…</div>
+  </header>
+
+  <main class="layout">
+    <section class="board" aria-label="Drawing board">
+      <div class="tools" role="toolbar" aria-label="Drawing tools">
+        <div id="swatches" class="swatches"></div>
+        <label class="picker" title="Custom colour">
+          <input id="color" type="color" value="#4cc9f0" aria-label="Custom colour">
+        </label>
+        <label class="size" title="Brush size">
+          <span class="dot" id="sizeDot"></span>
+          <input id="size" type="range" min="1" max="60" value="6" aria-label="Brush size">
+        </label>
+        <button id="eraser" class="tool" aria-pressed="false" title="Eraser (E)">Eraser</button>
+        <button id="clear" class="tool danger" title="Clear for everyone">Clear</button>
+        <span id="pending" class="pending" title="Strokes waiting for commit"></span>
+      </div>
+      <div class="surface" id="surface">
+        <canvas id="ink" aria-label="Shared canvas"></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div id="stale" class="stale" hidden>This node cannot reach a majority. You are seeing its last known canvas.</div>
+      </div>
+      <p class="hint">Faded strokes are waiting for the cluster to commit them; solid strokes are committed.</p>
+    </section>
+
+    <aside class="side" aria-label="Cluster">
+      <section class="panel">
+        <h2>Cluster</h2>
+        <svg id="graph" viewBox="0 0 300 280" role="img" aria-label="Cluster nodes and messages"></svg>
+        <table class="nodes">
+          <thead><tr><th>Node</th><th>Role</th><th>Term</th><th>Log</th><th>Commit</th><th>Snap</th></tr></thead>
+          <tbody id="nodeRows"></tbody>
+        </table>
+        <div class="legend">
+          <span><i class="m-app"></i>append</span>
+          <span><i class="m-vote"></i>vote</span>
+          <span><i class="m-resp"></i>reply</span>
+          <span><i class="m-snap"></i>snapshot</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Chaos</h2>
+        <div class="chaos-row">
+          <button data-chaos="isolate-leader">Isolate leader</button>
+          <button data-chaos="split">Split 2 | rest</button>
+          <button data-chaos="slow">Slow links</button>
+          <button data-chaos="lossy">Lossy links</button>
+          <button data-chaos="heal" class="ok">Heal all</button>
+        </div>
+        <div id="nodeChaos" class="node-chaos"></div>
+        <p id="chaosMsg" class="chaos-msg" role="status" aria-live="polite"></p>
+      </section>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
