@@ -1,0 +1,23 @@
+# Build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Node / web tooling
+node_modules/
+
+# Local cluster data written by `make run`
+/data/
+/.devcluster/
+
+# Personal planning notes, kept out of the repository
+/PLAN.md
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
